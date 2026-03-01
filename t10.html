@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Notification System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        #notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 9999;
+        }
+
+        .notification {
+            padding: 15px 20px;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success {
+            background-color: #28a745;
+        }
+
+        .error {
+            background-color: #dc3545;
+        }
+
+        .info {
+            background-color: #007bff;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Custom Notification Demo</h2>
+    <button onclick="showNotification('Success! Data saved.', 'success')">Show Success</button>
+    <button onclick="showNotification('Error! Something went wrong.', 'error')">Show Error</button>
+    <button onclick="showNotification('Info: New update available.', 'info')">Show Info</button>
+
+    <div id="notification-container"></div>
+
+    <script>
+        function showNotification(message, type) {
+            // Create notification element
+            let notification = document.createElement("div");
+            notification.className = "notification " + type;
+            notification.innerText = message;
+
+            // Add to container
+            let container = document.getElementById("notification-container");
+            container.appendChild(notification);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>

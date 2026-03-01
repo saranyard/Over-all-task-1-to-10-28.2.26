@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Search Filter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            flex: 1 1 calc(33.333% - 20px);
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            font-size: 18px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                flex: 1 1 calc(50% - 20px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Product Catalog</h2>
+    <input type="text" id="searchInput" placeholder="Search products...">
+
+    <div class="grid" id="productList">
+        <div class="card">
+            <h3>Laptop</h3>
+            <p>High performance laptop for work and gaming.</p>
+        </div>
+        <div class="card">
+            <h3>Smartphone</h3>
+            <p>Latest smartphone with advanced features.</p>
+        </div>
+        <div class="card">
+            <h3>Headphones</h3>
+            <p>Noise-cancelling headphones for music lovers.</p>
+        </div>
+        <div class="card">
+            <h3>Camera</h3>
+            <p>Capture stunning photos with this DSLR camera.</p>
+        </div>
+        <div class="card">
+            <h3>Smartwatch</h3>
+            <p>Track your fitness and stay connected.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("searchInput").addEventListener("keyup", function () {
+            let filter = this.value.toLowerCase();
+            let cards = document.querySelectorAll("#productList .card");
+
+            cards.forEach(card => {
+                let text = card.innerText.toLowerCase();
+                card.style.display = text.includes(filter) ? "" : "none";
+            });
+
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multi Step Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .progress {
+            background: #ddd;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #4CAF50;
+            transition: width 0.4s ease;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-next {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-prev {
+            background: #777;
+            color: white;
+        }
+
+        .btn-submit {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateX(10px);}
+            to {opacity: 1; transform: translateX(0);}
+        }
+
+        @media (max-width: 500px) {
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Multi Step Form</h2>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <form id="multiStepForm">
+
+        <!-- STEP 1 -->
+        <div class="step active">
+            <h3>Personal Info</h3>
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <div class="btn-group">
+                <span></span>
+                <button type="button" class="btn-next" onclick="nextStep()">Next</button>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step">
+            <h3>Address Info</h3>
+            <input type="text" placeholder="Address" required>
+            <input type="text" placeholder="City" required>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep()">Previous</button>
+                <button type="button" class="btn-next" onclick="nextStep()">Next</button>
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step">
+            <h3>Account Setup</h3>
+            <input type="password" placeholder="Password" required>
+            <input type="password" placeholder="Confirm Password" required>
+            <div class="btn-group">
+                <button type="button" class="btn-prev" onclick="prevStep()">Previous</button>
+                <button type="submit" class="btn-submit">Submit</button>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    let currentStep = 0;
+    const steps = document.querySelectorAll(".step");
+    const progressBar = document.getElementById("progressBar");
+
+    function showStep(step) {
+        steps.forEach((s, index) => {
+            s.classList.remove("active");
+            if (index === step) s.classList.add("active");
+        });
+
+        let progressPercent = ((step + 1) / steps.length) * 100;
+        progressBar.style.width = progressPercent + "%";
+    }
+
+    function nextStep() {
+        if (validateStep()) {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+    }
+
+    function prevStep() {
+        if (currentStep > 0) {
+            currentStep--;
+            showStep(currentStep);
+        }
+    }
+
+    function validateStep() {
+        const inputs = steps[currentStep].querySelectorAll("input");
+        for (let input of inputs) {
+            if (!input.value.trim()) {
+                alert("Please fill all fields before continuing.");
+                return false;
+            }
+        }
+        return true;
+    }
+
+    document.getElementById("multiStepForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        alert("Form Submitted Successfully!");
+    });
+
+    showStep(currentStep);
+</script>
+
+</body>
+</html>
